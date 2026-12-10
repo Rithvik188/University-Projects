@@ -1,0 +1,9 @@
+Statistical Analysis: Ground Truth vs. EGNN Prediction
+======================================================
+Ground Truth Mean (mu)      : 6.117738
+EGNN Predicted Mean (mu)    : 6.270873
+Percentage Difference (Mean): +2.50%
+
+Ground Truth Variance (sigma^2)      : 0.463129
+EGNN Predicted Variance (sigma^2)    : 0.191619
+Percentage Difference (Variance)     : -58.63%

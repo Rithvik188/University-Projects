@@ -120,31 +120,37 @@ def main():
     with torch.no_grad():
         pred_log = model(data).cpu().numpy().flatten()
         
-    # Inverse transformation
-    pred_real = np.exp(pred_log)
-    
     print("Generating Heatmap...")
     fig, ax = plt.subplots(figsize=(10, 8))
     
-    # Color scaling
-    vmin = np.percentile(pred_real, 5)
-    vmax = np.percentile(pred_real, 95)
+    ax.set_aspect('equal', adjustable='box')
+    ax.set_facecolor('#111111')
     
-    sc = ax.scatter(pos[:, 0], pos[:, 1], c=pred_real, cmap='plasma', s=30.0, vmin=vmin, vmax=vmax)
-    ax.set_title('Zero-Shot Active Flocking Prediction (N=1000)', fontsize=14)
-    ax.set_xlabel(r'$x/\sigma$', fontsize=12)
-    ax.set_ylabel(r'$y/\sigma$', fontsize=12)
+    # 3D Effect Scatter
+    sc = ax.scatter(
+        pos[:, 0], pos[:, 1], 
+        c=pred_log, cmap='hot', 
+        s=25, edgecolors='black', linewidths=0.2, alpha=0.90
+    )
+    
+    ax.set_xlabel(r'$x/\sigma$', fontsize=14, fontweight='bold')
+    ax.set_ylabel(r'$y/\sigma$', fontsize=14, fontweight='bold')
+    ax.set_title('Zero-Shot Active Flocking Topology (N=1000)', fontsize=16, fontweight='bold', pad=15)
+    
+    ax.spines['top'].set_visible(False)
+    ax.spines['right'].set_visible(False)
+    ax.tick_params(axis='both', which='major', labelsize=12)
+    
     ax.set_xlim(xlo, xhi)
     ax.set_ylim(ylo, yhi)
-    ax.set_aspect('equal')
     
-    cbar = plt.colorbar(sc)
-    cbar.set_label(r'$\log(\mathcal{P}_i)$ over $\Delta t = 50,000$ steps', rotation=270, labelpad=15, fontsize=12)
+    cbar = fig.colorbar(sc, ax=ax)
+    cbar.set_label(r'$\log(\mathcal{P}_i)$ over $\Delta t = 50,000$ steps', rotation=270, labelpad=20, fontsize=14, fontweight='bold')
     
-    plt.tight_layout()
-    plt.savefig(OUT_IMAGE, format='png', dpi=300, bbox_inches='tight')
+    OUT_IMAGE_OVITO = 'ovito_style_heatmap_N1000.png'
+    plt.savefig(OUT_IMAGE_OVITO, format='png', dpi=300, bbox_inches='tight')
     plt.close(fig)
-    print(f"Saved {OUT_IMAGE}")
+    print(f"Saved {OUT_IMAGE_OVITO}")
 
 if __name__ == '__main__':
     main()
